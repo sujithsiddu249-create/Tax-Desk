@@ -23,7 +23,11 @@ npm test
 npm run build
 ```
 
-The app is not deployed. `npm run preview` serves the local production build for a final check.
+`npm run preview` serves the local production build for a final check. The GitHub Actions workflow in `.github/workflows/deploy.yml` builds and publishes the static app to the `Tax-Desk` GitHub Pages project site whenever changes are pushed to `main` (after Pages is configured to use GitHub Actions).
+
+## GitHub Pages preview
+
+This project is configured for <https://sujithsiddu249-create.github.io/Tax-Desk/>. In the repository, open **Settings → Pages → Build and deployment** and select **GitHub Actions** as the source. Push the project files to the repository root on `main`; the workflow installs dependencies, builds `dist`, and publishes it. Check the **Actions** tab for build or deployment errors. The deployed app remains a fictional-data prototype; it is not suitable for real taxpayer information.
 
 ## Demo access
 
