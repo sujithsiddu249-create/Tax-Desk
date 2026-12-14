@@ -1,0 +1,60 @@
+export type Customer = {
+  id: number;
+  name: string;
+  email: string;
+  phone: string;
+  createdAt: string;
+  updatedAt: string;
+  legalName?: string; preferredName?: string; street?: string; city?: string; state?: string; zip?: string;
+  filingStatus?: string; preferredContact?: string; dependents?: number; internalNotes?: string;
+  archivedAt?: string;
+};
+export type DemoFile = { id: string; name: string; type: string; size: number; storedAt: string; deletedAt?: string };
+export type ChecklistItem = { id: number; label: string; received: boolean; updatedAt?: string; attachments?: DemoFile[] };
+export type Note = { id: number; body: string; staff: string; createdAt: string };
+export type TaxApplication = {
+  id: number;
+  customerId: number;
+  taxYear: number;
+  type: 'Individual' | 'Business';
+  status: string;
+  staff: string;
+  dueDate: string;
+  priority: 'Low' | 'Normal' | 'High';
+  createdAt: string;
+  updatedAt: string;
+  archived: boolean;
+  deletedAt?: string;
+  checklist: ChecklistItem[];
+  notes: Note[];
+};
+export type Task = {
+  id: number;
+  applicationId: number;
+  title: string;
+  dueDate: string;
+  staff: string;
+  completed: boolean;
+  createdAt: string;
+};
+export type ActivityEvent = {
+  id: number;
+  applicationId?: number;
+  customerId?: number;
+  kind: string;
+  detail: string;
+  staff: string;
+  createdAt: string;
+};
+export type DemoData = {
+  customers: Customer[];
+  applications: TaxApplication[];
+  tasks: Task[];
+  activity: ActivityEvent[];
+  staff: string[];
+  statuses: string[];
+  users: DemoUser[];
+  chartSettings: ChartSettings[];
+};
+export type DemoUser = { id: string; name: string; role: 'Admin'|'Staff'; title: string; email: string; enabled: boolean; permissions: { modules: string[]; actions: string[] } };
+export type ChartSettings = { id: 'trend'|'status'|'breakdown'; title: string; metric: 'applications'|'customers'|'tasks'; type: 'line'|'bar'|'donut'; filter: 'all'|'active'|'current-year' };
